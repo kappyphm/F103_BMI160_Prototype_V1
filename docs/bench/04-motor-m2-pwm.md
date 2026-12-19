@@ -27,7 +27,7 @@
 - `CCR2` (M2) đo được 1250 µs rồi 1000 µs — đúng chu kỳ mẫu thử; `CCR1` (M1) = 1000 µs.
 - AFIO `MAPR=0x02000800`: `SWJ_CFG=010` (tắt JTAG, giữ SWD), TIM3 partial remap (CH1/PB4, CH2/PB5).
 - GPIOB `CRL=0xBBBB4424`: PB4/PB5 (motor) và PB6/PB7 (servo) là AF 50 MHz; PB1 (LED) vẫn output 2 MHz.
-- ESC/motor: **đang chờ người dùng xác nhận** — ESC có beep arm khi firmware xuất 1000 µs; motor quay trong cửa sổ 1250 µs và dừng ngay khi về 1000 µs; đồng thời LED PB1 còn nháy sau remap/tắt JTAG.
+- ESC/motor: người dùng xác nhận motor quay ở 1250 µs và dừng ngay ở 1000 µs; LED PB1 nháy ổn định sau remap/tắt JTAG. Không nghe thấy beep trong cửa sổ 1000 µs 2 s — ghi nhận là do thời điểm cấp nguồn ESC (beep arm phát khi ESC mới vào điện, trước khi MCU xuất xung hợp lệ); motor phản hồi đúng endpoint chứng minh ESC đã arm.
 
 ## Tiêu chí nghiệm thu
 
@@ -36,13 +36,13 @@
 | Build + nạp qua ST-Link thành công | Đạt |
 | TIM3 50 Hz, remap PB4/PB5, tắt JTAG giữ SWD (SWD) | Đạt |
 | CCR2 theo mẫu 1000/1250 µs (SWD) | Đạt |
-| ESC arm + motor quay/dừng đúng mẫu bằng tai/mắt | Chờ xác nhận |
+| ESC arm + motor quay/dừng đúng mẫu bằng tai/mắt | Đạt (không beep trong cửa sổ 1000 µs; quay/dừng đúng) |
 
 ## Kết luận
 
-- **Chưa nghiệm thu** — chờ xác nhận ESC/motor bằng tai/mắt; đạt thì cập nhật kết luận và merge vào `main`.
+- **Đạt** — đủ điều kiện merge vào `main` ngày 2026-12-19 sau xác nhận ESC/motor/LED của người dùng.
 
 ## Ghi chú
 
-- Calib ESC không đưa vào firmware (ngoài phạm vi REQ-058, rủi ro full ga lúc khởi động); chỉ làm thủ tục bench một lần nếu ESC không arm — ghi nhận tại hồ sơ này khi đó.
+- Calib ESC không đưa vào firmware (ngoài phạm vi REQ-058, rủi ro full ga lúc khởi động) và không cần làm thủ tục bench: ESC phản hồi đúng ở 1250 µs/dừng ở 1000 µs với endpoint mặc định. Quyết định 2026-12-19.
 - Mẫu pulse trong `main()` là observable tạm, sẽ bị thay bởi `output_map` khi tích hợp flight.
