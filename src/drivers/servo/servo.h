@@ -1,9 +1,6 @@
 #pragma once
 
-/*
- * servo.h — TIM4 CH1..CH4 -> S1..S4, xung µs cho servo (REQ-059, SDD §6.3).
- * index: 0..3 = S1..S4 (PB6..PB9). Khởi tạo ở 1500 µs.
- */
+/* TIM4 CH1..CH4 -> S1..S4, servo us (REQ-059). 0..3 = S1..S4. */
 #include <stdbool.h>
 #include <stdint.h>
 

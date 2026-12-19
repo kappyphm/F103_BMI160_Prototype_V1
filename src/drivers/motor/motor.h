@@ -1,9 +1,6 @@
 #pragma once
 
-/*
- * motor.h — TIM3 CH1/CH2 -> M1/M2, xung µs cho ESC (REQ-058, SDD §6.3).
- * index: 0 = M1 (PB4), 1 = M2 (PB5). Khởi tạo ở 1000 µs (REQ-020).
- */
+/* TIM3 CH1/CH2 -> M1/M2, ESC us (REQ-058). 0 = M1, 1 = M2. */
 #include <stdbool.h>
 #include <stdint.h>
 

@@ -1,9 +1,6 @@
 #pragma once
 
-/*
- * timebase.h — SysTick 1 ms + nội suy VAL -> đồng hồ µs đơn điệu (SDD §6.2).
- * Triển khai ở hạng mục timebase trên branch riêng.
- */
+/* SysTick 1 ms + VAL interpolation -> us clock (SDD 6.2). */
 #include <stdint.h>
 
 void timebase_init(void);

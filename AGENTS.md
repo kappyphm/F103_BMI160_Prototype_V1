@@ -136,3 +136,16 @@ quy tắc biên soạn SRS ở các mục trên; không chép mục này vào th
   cho servo/ESC được phép, không nuôi chúng qua ổn áp 3.3V của board.
 - Nạp và debug firmware trong giai đoạn hiện tại bằng ST-Link qua SWD
   (`upload_protocol`/`debug_tool` = `stlink` trong `platformio.ini`).
+
+### 8.4 Quy tắc comment trong mã nguồn
+
+- Không comment tràn lan và không cần comment đủ mọi hàm/đoạn. Chỉ comment
+  ở chỗ thực sự cần giải thích hoặc cần note (ràng buộc phần cứng không
+  thấy được từ mã, đơn vị/lý do chọn hằng số, ngoại lệ an toàn…); chỗ mã
+  đã tự nói rõ thì không comment.
+- `TODO` chỉ ghi ngắn việc còn lại phải làm, không diễn giải dài dòng và
+  không gắn chặt vào mô tả hàm như một spec thay thế.
+- Nếu có comment thì viết bằng **tiếng Anh, ngắn gọn, xúc tích**: một ý
+  một dòng, không diễn giải vòng vo, không comment kiểu chắp vá kể lại
+  từng bước mã. Tên hàm/biến và mã nguồn đã dùng tiếng Anh (SDD §5) thì
+  comment cũng dùng tiếng Anh để đồng nhất.
