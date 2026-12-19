@@ -4,7 +4,7 @@
 
 #define LOOP_PERIOD_US 2500u /* fixed 400 Hz */
 
-#define BOARD_MOUNT_YAW 0  /* deg: 0/90/180/270 (REQ-045) */
+#define BOARD_MOUNT_YAW 270 /* deg: 0/90/180/270 (REQ-045) */
 #define BOARD_MOUNT_FLIP 1 /* 0 normal, 1 flipped (REQ-046) */
 
 #define GYRO_CAL_TIME_MS 1500u
