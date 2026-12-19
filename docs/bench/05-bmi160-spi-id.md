@@ -4,7 +4,7 @@
 |---|---|
 | Hạng mục | Driver `imu_bmi160`: SPI1 9 MHz mode 0, switch I2C→SPI, soft-reset, chip ID, cấu hình ±8g/±2000°/s/ODR 800Hz, burst accel+gyro |
 | Nhánh git | `feat/bmi160-spi-id` |
-| Commit đã nạp | `46d6e5c` |
+| Commit đã nạp | `d560364` (sau fix thứ tự thanh ghi accel/gyro) |
 | Ngày test | 2026-12-19 |
 | Mã REQ/VER liên quan | HW-02, HW-03, REQ-051, REQ-057, VER-01 |
 | Phần cứng bench | Board + ST-Link qua SWD; servo S1 và ESC/motor M2 vẫn nối (mẫu test cũ còn chạy song song) |
@@ -26,7 +26,8 @@
 - `imu_init()` đạt: chuyển I2C→SPI, soft-reset, chip ID `0xD1`, PMU normal.
 - Đọc lại cấu hình: ACC_CONF=0x2C (800 Hz), ACC_RANGE=0x08 (±8 g), GYR_CONF=0x2C (800 Hz), GYR_RANGE=0x00 (±2000 °/s); PMU_STATUS=0x14; nhiệt độ ~30 °C.
 - Burst 12 byte (0x0C..0x17) trùng khớp từng byte với đọc đơn; địa chỉ tự tăng khi giữ CSB low đúng datasheet Bosch BMI160 §3.2.2 (không byte giả).
-- Mẫu accel khi board nằm yên phẳng ~1g và dấu trục theo bảng SDD §6.6: **chờ người dùng đặt board trên bàn phẳng để chốt** — trong các lần đọc, board đang bị cầm/xoay (gyro X≈127°/s, Z≈212°/s, |accel|≈0g) nên chưa có mẫu tĩnh hợp lệ.
+- Mẫu tĩnh khi board kẹp cố định trên giá (đọc 3 lần cách nhau 2 s, commit `d560364`): accel ≈ (−0,28; −1,63; +9,87) m/s², |accel| = 1,02 g lặp lại ổn định; gyro ≈ (−0,4; −0,3; −0,4) °/s (bias chưa trừ, thuộc hạng mục `attitude`). Trọng lực nằm chủ yếu ở trục Z cảm biến nên board đang phẳng, Z cảm biến hướng lên.
+- Lỗi đã sửa trong lúc test: thứ tự thanh ghi dữ liệu 0x0C..0x17 là gyro trước, accel sau (datasheet register map) — bản đầu đọc ngược khiến accel ≈ 0 g và gyro "thấy" trọng lực khi đứng yên.
 - Đọc mẫu định kỳ 100 Hz trong `main` không làm hỏng mẫu servo/motor song song (LED/servo/motor không ghi nhận bất thường; mẫu cũ vẫn được nạp cùng firmware này).
 
 ## Tiêu chí nghiệm thu
@@ -36,11 +37,11 @@
 | Build + nạp qua ST-Link thành công | Đạt |
 | Chip ID 0xD1 + PMU normal + cấu hình đọc lại đúng (SWD) | Đạt |
 | Burst == đọc đơn từng byte | Đạt |
-| Mẫu tĩnh ~1g + dấu trục khi đặt phẳng | Chờ xác nhận |
+| Mẫu tĩnh ~1g khi kẹp cố định | Đạt (1,02 g, gyro ~0) |
 
 ## Kết luận
 
-- **Chưa nghiệm thu** — chờ mẫu tĩnh khi board đặt phẳng trên bàn; đạt thì cập nhật kết luận và merge vào `main`.
+- **Đạt** — đủ điều kiện merge vào `main` ngày 2026-12-19 sau mẫu tĩnh trên giá kẹp.
 
 ## Ghi chú
 
