@@ -176,11 +176,12 @@ bool imu_read(imu_sample_t *sample)
         return false;
     }
 
+    /* Register order 0x0C..0x17: gyro X/Y/Z, then accel X/Y/Z. */
     for (uint32_t axis = 0; axis < 3u; axis++) {
-        int16_t accel = (int16_t)((uint16_t)raw[axis * 2u] |
-                                  ((uint16_t)raw[axis * 2u + 1u] << 8));
-        int16_t gyro = (int16_t)((uint16_t)raw[6u + axis * 2u] |
-                                 ((uint16_t)raw[6u + axis * 2u + 1u] << 8));
+        int16_t gyro = (int16_t)((uint16_t)raw[axis * 2u] |
+                                 ((uint16_t)raw[axis * 2u + 1u] << 8));
+        int16_t accel = (int16_t)((uint16_t)raw[6u + axis * 2u] |
+                                  ((uint16_t)raw[6u + axis * 2u + 1u] << 8));
 
         sample->accel_m_s2[axis] = (float)accel / 4096.0f * 9.80665f;
         sample->gyro_deg_s[axis] = (float)gyro / 16.384f;
