@@ -1,0 +1,3 @@
+# Thêm module flight/ (pilot_input, attitude, madgwick, pidf, flight_control,
+# hand_launch, mixer, output_map, led_status — SDD §3) theo từng hạng mục
+# sau khi các driver nền đã nghiệm thu trên bench. Xem AGENTS.md §8.
